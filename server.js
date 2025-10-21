@@ -7,11 +7,11 @@ const user = [];
 
 app.post("/users", (req, res) => {
   user.push(req.body);
-  res.send("Deu certo.");
+  res.status(201).json(req.body);
 });
 
 app.get("/users", (req, res) => {
-  res.json(user);
+  res.status(200).json(user);
 });
 
 app.listen(3000);
